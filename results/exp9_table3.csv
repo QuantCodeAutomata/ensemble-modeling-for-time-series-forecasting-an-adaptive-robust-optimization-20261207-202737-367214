@@ -1,33 +1,33 @@
 method,MAE,RMSE,MAPE,CVAR_05,CVAR_15,basin,delay_rows
-Best model in hindsight,9.45,12.38,14.34,31.0,24.74,NA,4
-Ensemble mean,9.09,12.48,12.79,34.5,25.09,NA,4
-Windowed EWA,9.28,12.35,13.17,32.47,24.41,NA,4
-Passive-Aggressive,8.98,12.29,12.67,33.72,24.69,NA,4
-Ridge,7.82,10.55,11.69,27.8,21.17,NA,4
-Adaptive Ridge,8.24,10.97,12.39,28.28,21.73,NA,4
-FSSE,8.79,11.63,13.55,30.8,23.08,NA,4
-OFCL,8.24,11.25,12.55,29.65,22.0,NA,4
-Best model in hindsight,11.08,15.33,14.34,41.25,31.36,EP,4
-Ensemble mean,11.22,14.99,15.86,39.25,29.95,EP,4
-Windowed EWA,10.84,14.91,14.35,39.67,30.32,EP,4
-Passive-Aggressive,11.45,15.29,16.19,39.76,30.59,EP,4
-Ridge,10.55,14.48,17.66,37.69,29.79,EP,4
-Adaptive Ridge,10.38,13.77,16.13,33.97,27.56,EP,4
-FSSE,12.23,17.03,21.7,47.37,34.42,EP,4
-OFCL,12.85,18.11,22.9,51.28,35.97,EP,4
-Best model in hindsight,9.45,12.38,14.34,31.0,24.74,NA,0
-Ensemble mean,9.09,12.48,12.79,34.5,25.09,NA,0
-Windowed EWA,7.5,10.22,10.83,28.78,20.22,NA,0
-Passive-Aggressive,6.18,8.5,10.14,23.14,17.09,NA,0
-Ridge,7.82,10.55,11.69,27.8,21.17,NA,0
-Adaptive Ridge,4.45,5.72,7.19,14.11,10.96,NA,0
-FSSE,8.79,11.63,13.55,30.8,23.08,NA,0
-OFCL,8.24,11.25,12.55,29.65,22.0,NA,0
-Best model in hindsight,11.08,15.33,14.34,41.25,31.36,EP,0
-Ensemble mean,11.22,14.99,15.86,39.25,29.95,EP,0
-Windowed EWA,8.28,11.94,10.73,35.67,24.89,EP,0
-Passive-Aggressive,7.97,11.32,11.63,30.54,22.31,EP,0
-Ridge,10.55,14.48,17.66,37.69,29.79,EP,0
-Adaptive Ridge,6.23,8.77,9.25,25.1,17.79,EP,0
-FSSE,12.23,17.03,21.7,47.37,34.42,EP,0
-OFCL,12.85,18.11,22.9,51.28,35.97,EP,0
+Best model in hindsight,9.45,12.38,14.34,31.0,24.74,North Atlantic,4
+Ensemble mean,9.09,12.48,12.79,34.5,25.09,North Atlantic,4
+Windowed EWA,9.28,12.35,13.17,32.47,24.41,North Atlantic,4
+Passive-Aggressive,8.98,12.29,12.67,33.72,24.69,North Atlantic,4
+Ridge,7.82,10.55,11.69,27.8,21.17,North Atlantic,4
+Adaptive Ridge,8.24,10.97,12.39,28.28,21.73,North Atlantic,4
+FSSE,8.79,11.63,13.55,30.8,23.08,North Atlantic,4
+OFCL,8.24,11.25,12.55,29.65,22.0,North Atlantic,4
+Best model in hindsight,11.08,15.33,14.34,41.25,31.36,Eastern Pacific,4
+Ensemble mean,11.22,14.99,15.86,39.25,29.95,Eastern Pacific,4
+Windowed EWA,10.84,14.91,14.35,39.67,30.32,Eastern Pacific,4
+Passive-Aggressive,11.45,15.29,16.19,39.76,30.59,Eastern Pacific,4
+Ridge,10.55,14.48,17.66,37.69,29.79,Eastern Pacific,4
+Adaptive Ridge,10.38,13.77,16.13,33.97,27.56,Eastern Pacific,4
+FSSE,12.23,17.03,21.7,47.37,34.42,Eastern Pacific,4
+OFCL,12.85,18.11,22.9,51.28,35.97,Eastern Pacific,4
+Best model in hindsight,9.45,12.38,14.34,31.0,24.74,North Atlantic,0
+Ensemble mean,9.09,12.48,12.79,34.5,25.09,North Atlantic,0
+Windowed EWA,7.5,10.22,10.83,28.78,20.22,North Atlantic,0
+Passive-Aggressive,6.18,8.5,10.14,23.14,17.09,North Atlantic,0
+Ridge,7.82,10.55,11.69,27.8,21.17,North Atlantic,0
+Adaptive Ridge,4.45,5.72,7.19,14.11,10.96,North Atlantic,0
+FSSE,8.79,11.63,13.55,30.8,23.08,North Atlantic,0
+OFCL,8.24,11.25,12.55,29.65,22.0,North Atlantic,0
+Best model in hindsight,11.08,15.33,14.34,41.25,31.36,Eastern Pacific,0
+Ensemble mean,11.22,14.99,15.86,39.25,29.95,Eastern Pacific,0
+Windowed EWA,8.28,11.94,10.73,35.67,24.89,Eastern Pacific,0
+Passive-Aggressive,7.97,11.32,11.63,30.54,22.31,Eastern Pacific,0
+Ridge,10.55,14.48,17.66,37.69,29.79,Eastern Pacific,0
+Adaptive Ridge,6.23,8.77,9.25,25.1,17.79,Eastern Pacific,0
+FSSE,12.23,17.03,21.7,47.37,34.42,Eastern Pacific,0
+OFCL,12.85,18.11,22.9,51.28,35.97,Eastern Pacific,0

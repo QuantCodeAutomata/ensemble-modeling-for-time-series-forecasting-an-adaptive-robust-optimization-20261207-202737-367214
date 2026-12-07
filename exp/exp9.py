@@ -5,6 +5,8 @@ from data.data_loader import load_hurricane
 from src import config
 from src.real_study import improvement, run_core_methods, split_counts
 
+BASIN_NAMES = {"NA": "North Atlantic", "EP": "Eastern Pacific"}
+
 
 def run_basin(basin: str, delay: int) -> tuple[pd.DataFrame, dict]:
     """Core methods plus FSSE/OFCL benchmarks on one basin; Adaptive Ridge errors are delayed by `delay` rows."""
@@ -23,7 +25,7 @@ def main() -> None:
         for basin in ("NA", "EP"):
             table, cfgs = run_basin(basin, delay)
             print(table.round(2).to_string()); print(cfgs)
-            tables.append(table.round(2).assign(basin=basin, delay_rows=delay).reset_index(names="method"))
+            tables.append(table.round(2).assign(basin=BASIN_NAMES[basin], delay_rows=delay).reset_index(names="method"))
             imp = improvement(table, "Adaptive Ridge", "Ridge")["MAE"]
             print(f"{basin} delay={delay}: Adaptive Ridge MAE gain over ridge {imp:.1f}%")
     pd.concat(tables).to_csv("results/exp9_table3.csv", index=False)
