@@ -1,0 +1,7 @@
+,MAE,RMSE,MAPE,CVAR_05,CVAR_15
+Best model in hindsight,0.507,0.756,15.869,2.268,1.462
+Ensemble mean,0.553,0.783,17.448,2.272,1.523
+Windowed EWA,0.51,0.69,16.489,1.87,1.363
+Passive-Aggressive,0.505,0.686,15.801,1.897,1.367
+Ridge,0.521,0.718,16.721,2.027,1.419
+Adaptive Ridge,0.471,0.628,14.859,1.693,1.25

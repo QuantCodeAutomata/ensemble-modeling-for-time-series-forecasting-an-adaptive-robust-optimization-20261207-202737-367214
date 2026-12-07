@@ -44,16 +44,23 @@ def _design(zt: np.ndarray, x: np.ndarray) -> np.ndarray:
     return (zt[:, :, None] * x[:, None, :]).reshape(len(x), -1)
 
 
+def _inv_shift(w: np.ndarray, lam: float) -> np.ndarray:
+    """1/(w + lam) on the nonzero spectrum; zero eigen-directions are dropped (minimum-norm solution at lam = 0)."""
+    d = np.maximum(w, 0.0) + lam
+    tol = 1e-10 * max(float(np.max(w)), 1.0)
+    return np.where(d > tol, 1.0 / np.where(d > tol, d, 1.0), 0.0)
+
+
 def ridge_path(A: np.ndarray, y: np.ndarray, lambdas: list[float]) -> list[np.ndarray]:
     """Solve min (1/n)||y - A phi||^2 + lam ||phi||^2 for all lam from one factorization."""
     n, d = A.shape
     if n <= d:
         w, U = np.linalg.eigh(A @ A.T / n)
         Uy = U.T @ y
-        return [A.T @ (U @ (Uy / (np.maximum(w, 0.0) + lam))) / n for lam in lambdas]
+        return [A.T @ (U @ (_inv_shift(w, lam) * Uy)) / n for lam in lambdas]
     w, V = np.linalg.eigh(A.T @ A / n)
     Vb = V.T @ (A.T @ y) / n
-    return [V @ (Vb / (np.maximum(w, 0.0) + lam)) for lam in lambdas]
+    return [V @ (_inv_shift(w, lam) * Vb) for lam in lambdas]
 
 
 def adaptive_ridge_predict(Xc: np.ndarray, y: np.ndarray, fit_idx: np.ndarray,

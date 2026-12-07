@@ -1,0 +1,6 @@
+,pct_reduction_vs_hindsight,pct_reduction_vs_ridge
+MAE,2.9,5.1
+RMSE,3.0,3.0
+MAPE,2.7,7.2
+CVAR_05,3.9,3.2
+CVAR_15,2.5,3.1
