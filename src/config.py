@@ -94,6 +94,7 @@ EXP6_HISTORY_LARGE = 100000  # large pre-test history of the scaling study (Appe
 EXP6_SOLVER_N_PAPER = [100, 200, 400, 750, 1500, 3000]  # training sizes N (Table 14)
 EXP6_SOLVER_TAU_PAPER = [2, 3, 5, 10, 15, 25]  # windows tau at N=3000 (Table 15)
 EXP6_SOLVER_SEEDS_PAPER = 30  # seeds averaged in Tables 14-15
+EXP6_SOLVER_RHO = 1e-2  # regularization of the timed convex programs; not specified in the paper
 EXP6_SOLVER_N_RUN = [100, 200, 400, 750, 1500]  # executed sizes (reduced to fit the time limit)
 EXP6_SOLVER_TAU_RUN = [2, 3, 5]  # executed windows (reduced to fit the time limit)
 EXP6_SOLVER_SEEDS_RUN = 3  # executed seeds (reduced to fit the time limit)
