@@ -38,14 +38,14 @@ def _grid(*axes) -> list[tuple]:
     return out
 
 
-def _online_methods() -> dict:
+def _online_methods(delay: int = 0) -> dict:
     """name -> (configs, fn(X, y, cfg) -> predictions for every t)."""
     return {
-        "ewa_window": ([(w,) for w in config.EWA_WINDOW_GRID], lambda X, y, c: predict_windowed_ewa(X, y, c[0])),
+        "ewa_window": ([(w,) for w in config.EWA_WINDOW_GRID], lambda X, y, c: predict_windowed_ewa(X, y, c[0], delay)),
         "hedge": ([(e,) for e in config.HEDGE_ETA_GRID], lambda X, y, c: predict_hedge(X, y, c[0])),
         "fixed_share": (_grid(config.FS_ETA_GRID, config.FS_ALPHA_GRID),
                         lambda X, y, c: predict_fixed_share(X, y, c[0], c[1])),
-        "pa": (_grid(config.PA_EPS_GRID, config.PA_C_GRID), lambda X, y, c: predict_pa(X, y, c[0], c[1])),
+        "pa": (_grid(config.PA_EPS_GRID, config.PA_C_GRID), lambda X, y, c: predict_pa(X, y, c[0], c[1], delay)),
         "rls": ([(f,) for f in config.RLS_FORGET_GRID], lambda X, y, c: predict_rls(X, y, c[0])),
     }
 
@@ -99,7 +99,11 @@ def evaluate_methods(X: np.ndarray, y: np.ndarray, n_train: int, n_val: int, n_t
         i = int(np.argmin(scores))
         return cfgs[i], scores[i]
 
-    online, batch = _online_methods(), _batch_methods()
+    online, batch = _online_methods(delay), _batch_methods()
+    delayed_ok = {"ewa_window", "pa", "mean", "ridge", "best_member_hindsight", "best_member_val", "adaptive_ridge",
+                  "gate", "ade"}
+    if delay and not set(methods) <= delayed_ok:
+        raise ValueError(f"delay > 0 is not implemented for {sorted(set(methods) - delayed_ok)}")
     for name, cfgs in (overrides or {}).items():
         table = online if name in online else batch
         table[name] = (cfgs, table[name][1])

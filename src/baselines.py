@@ -54,7 +54,7 @@ def predict_rolling_ridge(X: np.ndarray, y: np.ndarray, eval_idx: np.ndarray, W:
 
 
 @njit(cache=True)
-def _ewa(Xm, y, W, eta_c):
+def _ewa(Xm, y, W, eta_c, delay):
     T, m = Xm.shape
     cum = np.zeros((T + 1, m))
     for t in range(T):
@@ -62,21 +62,22 @@ def _ewa(Xm, y, W, eta_c):
             cum[t + 1, k] = cum[t, k] + (Xm[t, k] - y[t]) ** 2
     out = np.empty(T)
     for t in range(T):
-        lo = 0 if W <= 0 else max(0, t - W)
-        nw = max(t - lo, 1)
+        tv = max(t - delay, 0)  # outcomes of rows >= t - delay are not yet verified
+        lo = 0 if W <= 0 else max(0, tv - W)
+        nw = max(tv - lo, 1)
         eta = np.sqrt(eta_c / nw)
-        reg = cum[t] - cum[lo]
+        reg = cum[tv] - cum[lo]
         mn = reg.min()
         w = np.exp(-eta * (reg - mn))
         out[t] = np.dot(w / w.sum(), Xm[t])
     return out
 
 
-def predict_windowed_ewa(X: np.ndarray, y: np.ndarray, W: int) -> np.ndarray:
-    """Exponential weights from squared member losses over the last W steps (0 = full history);
-    eta = sqrt(8 ln m / window length)."""
+def predict_windowed_ewa(X: np.ndarray, y: np.ndarray, W: int, delay: int = 0) -> np.ndarray:
+    """Exponential weights from squared member losses over the last W verified steps (0 = full history);
+    eta = sqrt(8 ln m / window length). `delay` rows of most recent outcomes are withheld."""
     Xm = np.ascontiguousarray(X[:, 1:])
-    return _ewa(Xm, y, W, 8.0 * np.log(Xm.shape[1]))
+    return _ewa(Xm, y, W, 8.0 * np.log(Xm.shape[1]), delay)
 
 
 @njit(cache=True)
@@ -122,23 +123,26 @@ def predict_fixed_share(X: np.ndarray, y: np.ndarray, eta: float, alpha: float) 
 
 
 @njit(cache=True)
-def _pa(X, y, eps, C):
+def _pa(X, y, eps, C, delay):
     T, p = X.shape
     w = np.zeros(p)
     w[1:] = 1.0 / (p - 1)
     out = np.empty(T)
     for t in range(T):
-        pred = np.dot(w, X[t])
-        out[t] = pred
-        loss = max(abs(pred - y[t]) - eps, 0.0)
-        step = min(C, loss / max(np.dot(X[t], X[t]), 1e-12))
-        w = w + np.sign(y[t] - pred) * step * X[t]
+        s = t - delay - 1  # newest verified outcome
+        if s >= 0:
+            ps = np.dot(w, X[s])
+            loss = max(abs(ps - y[s]) - eps, 0.0)
+            step = min(C, loss / max(np.dot(X[s], X[s]), 1e-12))
+            w = w + np.sign(y[s] - ps) * step * X[s]
+        out[t] = np.dot(w, X[t])
     return out
 
 
-def predict_pa(X: np.ndarray, y: np.ndarray, eps: float, C: float) -> np.ndarray:
-    """Passive-Aggressive-I regression (epsilon-insensitive loss, step capped by C), with intercept."""
-    return _pa(np.ascontiguousarray(X), y, eps, C)
+def predict_pa(X: np.ndarray, y: np.ndarray, eps: float, C: float, delay: int = 0) -> np.ndarray:
+    """Passive-Aggressive-I regression (epsilon-insensitive loss, step capped by C), with intercept.
+    `delay` rows of most recent outcomes are withheld from the updates."""
+    return _pa(np.ascontiguousarray(X), y, eps, C, delay)
 
 
 @njit(cache=True)

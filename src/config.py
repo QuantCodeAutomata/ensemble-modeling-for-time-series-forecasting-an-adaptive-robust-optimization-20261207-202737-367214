@@ -107,4 +107,5 @@ ENERGY_COUNTS = (4929, 1973, 2956)  # ensemble train/val/test observations (Sect
 HURRICANE_SPLIT = (0.5, 0.2, 0.3)  # train/val/test fractions (Section 6.3)
 HURRICANE_PAPER_MEMBERS = ["HURR_STAT_2016", "HURR_STAT_COMP_2016", "HURR_STAT_GRU_2016",
                            "HURR_STAT_TRANSFO_2016", "DSHP", "GFSO", "HWRF"]  # 7 members (Section 6.3)
+HURRICANE_DELAY_ROWS = [4, 0]  # rows withheld from the error history: 4 = 24h lead at 6-hourly spacing (Section 6.3); 0 = plain row order
 HURRICANE_BENCHMARKS = ["FSSE", "OFCL"]  # operational benchmarks evaluated as fixed series
